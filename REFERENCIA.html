@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VectorVest - Investimentos Inteligentes, Decisões Claras</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GERAL E VARIÁVEIS --- */
+        :root {
+            --background: #111827;
+            --surface: #1F2937;
+            --primary: #24D108;
+            --primary-hover: #4AEF2D;
+            --text-main: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --border-color: #374151;
+            
+            --section-padding: 5rem 1.5rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        h1 { font-size: 3rem; margin-bottom: 1rem; }
+        h2 { font-size: 2.2rem; margin-bottom: 1rem; text-align: center; }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #000;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(36, 209, 8, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--surface);
+            border-color: var(--text-secondary);
+        }
+        
+        section {
+            padding: var(--section-padding);
+        }
+
+        /* --- HEADER E NAVEGAÇÃO --- */
+        .header {
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+        
+        .nav-actions { display: flex; gap: 1rem; align-items: center; }
+        .hamburger { display: none; cursor: pointer; font-size: 2rem; }
+        
+        /* --- SEÇÃO HERÓI --- */
+        .hero {
+            padding-top: 10rem;
+            text-align: center;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+        .hero-actions { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; }
+        .hero-image {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .hero-image img { width: 100%; display: block; border-radius: 12px; }
+
+        /* --- SEÇÃO RECURSOS --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .feature-card {
+            background-color: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .feature-card p { color: var(--text-secondary); }
+
+        /* --- SEÇÃO PREÇOS --- */
+        #pricing { background-color: var(--surface); }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+            align-items: center;
+        }
+        .pricing-card {
+            background-color: var(--background);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(36, 209, 8, 0.2);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            background-color: var(--primary);
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .pricing-card h3 { font-size: 1.8rem; }
+        .price { font-size: 2.5rem; font-weight: 700; margin: 1rem 0; }
+        .price span { font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
+        .pricing-card ul { list-style: none; margin: 2rem 0; }
+        .pricing-card li { margin-bottom: 1rem; padding-left: 1.5rem; position: relative; }
+        .pricing-card li::before { content: '✓'; color: var(--primary); position: absolute; left: 0; }
+        .pricing-card .btn { width: 100%; text-align: center; }
+
+        /* --- SEÇÃO DEPOIMENTOS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background-color: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .testimonial-text { font-style: italic; margin-bottom: 1.5rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .testimonial-author img { width: 50px; height: 50px; border-radius: 50%; }
+        .author-name { font-weight: 700; }
+        .author-title { color: var(--text-secondary); font-size: 0.9rem; }
+        
+        /* --- SEÇÃO FAQ --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background-color: var(--surface);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-answer p { padding: 0 1.5rem 1.5rem; color: var(--text-secondary); }
+        .faq-item.active .faq-answer { max-height: 200px; }
+
+        /* --- SEÇÃO CTA FINAL --- */
+        #cta {
+            background: linear-gradient(45deg, var(--surface), var(--background));
+            text-align: center;
+            border-radius: 20px;
+            margin: 0 1.5rem 5rem 1.5rem;
+        }
+        #cta h2 { font-size: 2.5rem; }
+        #cta p { margin-bottom: 2rem; }
+
+        /* --- FOOTER --- */
+        .footer {
+            padding: 4rem 0 2rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        @media (min-width: 768px) { .footer-grid { text-align: left; } }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.5rem; }
+        .footer-col a { color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+        .footer-col a:hover { color: var(--text-main); }
+        .social-links a { font-size: 1.5rem; margin-right: 1rem; }
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- MEDIA QUERIES PARA RESPONSIVIDADE --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.popular { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--surface);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s ease-in-out;
+            }
+            .nav-links.active { right: 0; }
+            .nav-actions { gap: 0.5rem; }
+            .nav-actions .btn-secondary { display: none; } /* Esconde login no mobile */
+
+            .hamburger { display: block; z-index: 1001; }
+            .hero-actions { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Vector<span class="highlight">Vest</span></a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#features">Recursos</a></li>
+                    <li><a href="#pricing">Preços</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-secondary">Login</a>
+                    <a href="#" class="btn btn-primary">Criar Conta</a>
+                    <div class="hamburger" id="hamburger">☰</div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Investimentos Inteligentes, <br>Decisões <span class="highlight">Claras</span>.</h1>
+                    <p>A plataforma que transforma dados complexos de mercado em oportunidades de investimento reais e acessíveis para você.</p>
+                    <div class="hero-actions">
+                        <a href="#pricing" class="btn btn-primary">Comece Agora Gratuitamente</a>
+                        <a href="#features" class="btn btn-secondary">Conheça os Recursos</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Dashboard da plataforma VectorVest">
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <h2>Por que escolher a <span class="highlight">VectorVest?</span></h2>
+                <p class="section-subtitle">Ferramentas poderosas e dados em tempo real para maximizar seu potencial de investimento.</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Análise em Tempo Real</h3>
+                        <p>Acesse gráficos interativos e dados de mercado atualizados ao segundo para nunca perder uma oportunidade.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💼</div>
+                        <h3>Portfólio Unificado</h3>
+                        <p>Monitore ações, criptomoedas e outros ativos em um único lugar. Tenha uma visão completa do seu patrimônio.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Insights Automatizados</h3>
+                        <p>Nossos algoritmos analisam o mercado e fornecem insights valiosos para ajudar em suas decisões de compra e venda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="container">
+                <h2>Planos Flexíveis para <span class="highlight">Todos</span></h2>
+                <p class="section-subtitle">Comece gratuitamente e faça o upgrade quando estiver pronto para levar seus investimentos para o próximo nível.</p>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <p>Perfeito para começar a monitorar o mercado.</p>
+                        <div class="price">R$ 0 <span>/mês</span></div>
+                        <ul>
+                            <li>Monitoramento de 10 ativos</li>
+                            <li>Dados de mercado com 15 min de atraso</li>
+                            <li>Gráficos básicos</li>
+                            <li>Criação de 1 portfólio</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Comece Gratuitamente</a>
+                    </div>
+                    <div class="pricing-card popular">
+                        <span class="badge">MAIS POPULAR</span>
+                        <h3>Premium</h3>
+                        <p>Acesso total para investidores sérios.</p>
+                        <div class="price">R$ 49,90 <span>/mês</span></div>
+                        <ul>
+                            <li>Monitoramento de ativos ilimitados</li>
+                            <li>Dados de mercado em tempo real</li>
+                            <li>Gráficos avançados e ferramentas</li>
+                            <li>Portfólios e alertas ilimitados</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Assinar Premium</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>O que nossos <span class="highlight">usuários</span> dizem</h2>
+                <p class="section-subtitle">A confiança de quem usa a VectorVest todos os dias para tomar decisões mais inteligentes.</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"A VectorVest mudou a forma como eu vejo meus investimentos. A clareza dos dados e a interface intuitiva me deram a confiança que eu precisava."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50" alt="Foto de Maria Silva">
+                            <div>
+                                <div class="author-name">Maria Silva</div>
+                                <div class="author-title">Investidora Particular</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Finalmente uma plataforma que consolida minhas ações e criptos. As análises em tempo real são essenciais para minhas operações de day trade."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50" alt="Foto de João Pereira">
+                            <div>
+                                <div class="author-name">João Pereira</div>
+                                <div class="author-title">Trader Autônomo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Como iniciante, eu estava perdida. A VectorVest me ajudou a entender o mercado com ferramentas simples e insights diretos. Recomendo!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50" alt="Foto de Ana Costa">
+                            <div>
+                                <div class="author-name">Ana Costa</div>
+                                <div class="author-title">Nova Investidora</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <h2>Perguntas <span class="highlight">Frequentes</span></h2>
+                <p class="section-subtitle">Ainda tem dúvidas? Encontre aqui as respostas para as perguntas mais comuns.</p>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">De onde vêm os dados de mercado?</div>
+                        <div class="faq-answer"><p>Utilizamos APIs de fontes confiáveis e renomadas no mercado financeiro, como a CoinGecko para criptomoedas e provedores de dados B3 para ações, garantindo informações precisas e atualizadas.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Meus dados pessoais e de portfólio estão seguros?</div>
+                        <div class="faq-answer"><p>Sim. A segurança é nossa prioridade máxima. Usamos criptografia de ponta para proteger todos os seus dados e nunca compartilhamos suas informações pessoais com terceiros.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Posso cancelar minha assinatura Premium a qualquer momento?</div>
+                        <div class="faq-answer"><p>Com certeza. Você pode cancelar sua assinatura a qualquer momento, sem taxas ou burocracia. Você continuará com acesso aos recursos Premium até o final do seu ciclo de faturamento atual.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">A VectorVest oferece consultoria de investimentos?</div>
+                        <div class="faq-answer"><p>Não. A VectorVest é uma plataforma de análise e monitoramento de dados. Nós fornecemos as ferramentas para você tomar suas próprias decisões, mas não oferecemos recomendações ou consultoria financeira.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta">
+            <div class="container">
+                <h2>Pronto para Elevar Seus <span class="highlight">Investimentos?</span></h2>
+                <p>Junte-se a milhares de investidores que estão tomando decisões mais inteligentes com a VectorVest.</p>
+                <a href="#" class="btn btn-primary">Crie Sua Conta Gratuita</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Vector<span class="highlight">Vest</span></a>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Decisões inteligentes, resultados reais.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#features">Recursos</a></li>
+                        <li><a href="#pricing">Preços</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Termos de Serviço</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Siga-nos</h4>
+                    <div class="social-links">
+                        <a href="#">X</a>
+                        <a href="#">IN</a>
+                        <a href="#">IG</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 VectorVest. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Lógica para o menu hamburger ---
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Fecha o menu ao clicar em um link
+            document.querySelectorAll('#nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // --- Lógica para o Acordeão do FAQ ---
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Opcional: Fechar todos os outros antes de abrir o novo
+                    // faqItems.forEach(i => i.classList.remove('active'));
+                    
+                    if (!isActive) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
